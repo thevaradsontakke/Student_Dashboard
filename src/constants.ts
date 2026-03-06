@@ -1,0 +1,158 @@
+import { User, Classroom, Quiz, ConceptMastery, PerformanceData, Recommendation } from './types';
+
+export const MOCK_USER: User = {
+  id: 'u1',
+  name: 'Alex Johnson',
+  email: 'alex@smartlearn.io',
+  role: 'student',
+  grade: 'Grade 11 Student',
+  plan: 'Pro',
+  avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=256&h=256&auto=format&fit=crop',
+};
+
+export const MOCK_CLASSROOMS: Classroom[] = [
+  {
+    id: 'c1',
+    title: 'Advanced Theoretical Physics',
+    instructor: 'Dr. Robert Oppenheimer',
+    instructorAvatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=256&h=256&auto=format&fit=crop',
+    code: 'PHYS-401',
+    active: true,
+    quizzesCompleted: 12,
+    avgScore: 94.2,
+    bannerImage: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop',
+    subject: 'Physics',
+    studentsCount: 42,
+  },
+  {
+    id: 'c2',
+    title: 'Data Structures & Algorithms',
+    instructor: 'Prof. Sarah Jenkins',
+    instructorAvatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=256&h=256&auto=format&fit=crop',
+    code: 'CS-301',
+    active: true,
+    quizzesCompleted: 8,
+    avgScore: 78.5,
+    bannerImage: 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?q=80&w=800&auto=format&fit=crop',
+    subject: 'Computer Science',
+    studentsCount: 28,
+  },
+  {
+    id: 'c3',
+    title: 'Molecular Biology & Genetics',
+    instructor: 'Dr. Alan Turing',
+    instructorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=256&h=256&auto=format&fit=crop',
+    code: 'BIO-202',
+    active: true,
+    quizzesCompleted: 15,
+    avgScore: 89.1,
+    bannerImage: 'https://images.unsplash.com/photo-1532187863486-abf9d397191f?q=80&w=800&auto=format&fit=crop',
+    subject: 'Biology',
+    studentsCount: 156,
+  },
+  {
+    id: 'c4',
+    title: 'Microeconomics 101',
+    instructor: 'Prof. Elizabeth Warren',
+    instructorAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=256&h=256&auto=format&fit=crop',
+    code: 'ECON-101',
+    active: true,
+    quizzesCompleted: 5,
+    avgScore: 0,
+    bannerImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop',
+    subject: 'Economics',
+    studentsCount: 84,
+  },
+];
+
+export const MOCK_QUIZZES: Quiz[] = [
+  {
+    id: 'q1',
+    title: 'Calculus III: Midterm',
+    classroomName: 'Advanced Mathematics',
+    classroomId: 'c1',
+    dueDate: 'Oct 25, 2024',
+    questionsCount: 20,
+    durationMins: 45,
+    difficulty: 'Hard',
+    status: 'In Progress',
+    type: 'Standard',
+  },
+  {
+    id: 'q2',
+    title: 'Quantum Mechanics 101',
+    classroomName: 'Quantum Physics',
+    classroomId: 'c2',
+    dueDate: 'Oct 28, 2024',
+    questionsCount: 15,
+    durationMins: 30,
+    difficulty: 'Easy',
+    status: 'Not Started',
+    type: 'Standard',
+  },
+  {
+    id: 'q3',
+    title: 'Shakespearean Tragedy',
+    classroomName: 'English Literature',
+    classroomId: 'c3',
+    dueDate: 'Oct 20, 2024',
+    questionsCount: 10,
+    durationMins: 20,
+    difficulty: 'Medium',
+    status: 'Submitted',
+    score: 95,
+    type: 'Standard',
+  },
+  {
+    id: 'q4',
+    title: 'Organic Chemistry Focus',
+    classroomName: 'Personalized Practice',
+    classroomId: 'p1',
+    dueDate: 'Nov 02, 2024',
+    questionsCount: 12,
+    durationMins: 25,
+    difficulty: 'Medium',
+    status: 'Not Started',
+    type: 'AI-Personalized',
+    personalizedReason: 'Based on your weak concepts',
+  },
+];
+
+export const MOCK_PERFORMANCE: PerformanceData[] = [
+  { week: 'WEEK 1', score: 65 },
+  { week: 'WEEK 2', score: 72 },
+  { week: 'WEEK 3', score: 68 },
+  { week: 'WEEK 4', score: 85 },
+  { week: 'WEEK 5', score: 92 },
+  { week: 'CURRENT', score: 88 },
+];
+
+export const MOCK_MASTERY: ConceptMastery[] = [
+  { concept: 'Derivatives', mastery: 95 },
+  { concept: 'Limits & Continuity', mastery: 80 },
+  { concept: 'Integrals', mastery: 45, isWeak: true, notes: 'You struggled with Area Under Curves and Integration by Parts.' },
+];
+
+export const MOCK_RECOMMENDATIONS: Recommendation[] = [
+  {
+    id: 'r1',
+    title: 'Review Integral Rules',
+    description: 'A quick 5-minute refresher on basic integration formulas and power rules.',
+    type: 'review',
+    estimate: 'Estimated: 8 min',
+  },
+  {
+    id: 'r2',
+    title: 'Practice Chain Rule',
+    description: 'Focused drills on composite functions where you missed 2 questions.',
+    type: 'practice',
+    estimate: '15 Practice Questions',
+  },
+  {
+    id: 'r3',
+    title: 'Visualizing Derivatives',
+    description: 'Interactive video on how slopes change in 3D space to solidify limits.',
+    type: 'video',
+    estimate: '12 min Video Lesson',
+  },
+];
